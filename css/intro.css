@@ -1,0 +1,511 @@
+@charset "utf-8";
+
+/* INTRO */
+
+#intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--main-color);
+}
+
+
+/* 인트로 윈도우 */
+
+.intro_window {
+  position: relative;
+  z-index: 10;
+  width: 88%;
+  height: 80%;
+  border: 2px solid var(--main-color);
+  border-radius: 30px;
+  background: var(--white-color);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.intro_window:has(#header.is-fixed) {
+  padding-top: var(--header-height);
+}
+
+.intro_window:has(#header.is-return) {
+  overflow: visible;
+}
+
+.intro_content {
+  position: relative;
+  width: 100%;
+  height: calc(100% - var(--header-height));
+  overflow: hidden;
+}
+
+#header {
+  border-bottom: 1px solid var(--main-color);
+}
+
+
+/* 인트로 로딩 화면 */
+
+.intro_loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68%;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.loading_txt {
+  margin-bottom: 28px;
+  font-size: 2.6rem;
+}
+
+.loading_bar {
+  width: 100%;
+  height: 10px;
+  background: #ddd;
+  overflow: hidden;
+}
+
+.loading_bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--main-color);
+}
+
+.loading_num {
+  display: block;
+  margin-top: 12px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+
+/* 헤더 로딩 문구 */
+
+#header::before {
+  content: "LOADING...";
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  color: var(--main-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: none;
+}
+
+html.is-loading #header::before {
+  display: block;
+}
+
+html.is-loading #header:has(nav[style*="visibility: inherit"])::before {
+  display: none;
+}
+
+
+/* 메인 타이틀 */
+
+.intro_title {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  font-size: 4.6vw;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.intro_title span {
+  padding: 8px 28px;
+  background: var(--main-color);
+  color: var(--sub-color);
+}
+
+.intro_title strong {
+  color: var(--main-color);
+}
+
+
+/* Let's dig in! */
+
+.intro_start {
+  position: absolute;
+  top: 76%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  color: var(--sub-color);
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px var(--main-color),
+    1px -1px var(--main-color),
+    -1px 1px var(--main-color),
+    1px 1px var(--main-color);
+}
+
+.intro_start.is-ready {
+  animation: startBlink 1.5s infinite;
+}
+
+@keyframes startBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+
+/* 스크롤 안내 */
+
+.scroll_txt {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
+  display: flex;
+  font-size: 1.8rem;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+
+/* 모서리 도트 패턴 */
+
+.dot {
+  position: absolute;
+  width: 9vw;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+
+  mask-image: linear-gradient(var(--angle),
+      #000 0%,
+      transparent 50%,
+      #000 100%);
+
+  mask-size: 250% 250%;
+  mask-repeat: no-repeat;
+  animation: dotWave 4s ease-in-out infinite alternate;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(var(--angle),
+      #999 0%,
+      #bbb 25%,
+      var(--sub-color) 48%,
+      #E6F7A5 58%,
+      #ddd 75%,
+      #999 100%);
+
+  background-size: 250% 250%;
+
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='5' height='5' fill='black'/%3E%3C/svg%3E");
+  mask-repeat: repeat;
+
+  animation: dotColor 4s ease-in-out infinite alternate;
+}
+
+
+/* 왼쪽 상단 */
+
+.dot01 {
+  top: 6%;
+  left: 2.5%;
+  --angle: 135deg;
+  --mask-start: 0% 0%;
+  --mask-end: 100% 100%;
+}
+
+
+/* 오른쪽 상단 */
+
+.dot02 {
+  top: 6%;
+  right: 2.5%;
+  --angle: 225deg;
+  --mask-start: 100% 0%;
+  --mask-end: 0% 100%;
+}
+
+
+/* 왼쪽 하단 */
+
+.dot03 {
+  bottom: 6%;
+  left: 2.5%;
+  --angle: 45deg;
+  --mask-start: 0% 100%;
+  --mask-end: 100% 0%;
+}
+
+
+/* 오른쪽 하단 */
+
+.dot04 {
+  bottom: 6%;
+  right: 2.5%;
+  --angle: 315deg;
+  --mask-start: 100% 100%;
+  --mask-end: 0% 0%;
+}
+
+
+/* 도트 애니메이션 */
+
+@keyframes dotWave {
+  from {
+    mask-position: var(--mask-start);
+  }
+
+  to {
+    mask-position: var(--mask-end);
+  }
+}
+
+@keyframes dotColor {
+  from {
+    background-position: var(--mask-start);
+  }
+
+  to {
+    background-position: var(--mask-end);
+  }
+}
+
+
+/* 움직이는 배경 */
+
+.intro_bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pixel {
+  position: absolute;
+  bottom: -300px;
+  aspect-ratio: 1 / 1;
+  background: var(--sub-color);
+  animation: pixelFloat linear infinite;
+}
+
+.pixel:nth-child(even) {
+  background: var(--gray-color);
+}
+
+.pixel:nth-child(1) {
+  left: 12%;
+  width: 300px;
+  animation-duration: 30s;
+  animation-delay: -24s;
+}
+
+.pixel:nth-child(2) {
+  left: 1%;
+  width: 40px;
+  animation-duration: 22s;
+  animation-delay: -18s;
+}
+
+.pixel:nth-child(3) {
+  left: 57%;
+  width: 100px;
+  animation-duration: 25s;
+  animation-delay: -23s;
+}
+
+.pixel:nth-child(4) {
+  left: 80%;
+  width: 40px;
+  animation-duration: 20s;
+  animation-delay: -17s;
+}
+
+.pixel:nth-child(5) {
+  left: 96%;
+  width: 40px;
+  animation-duration: 28s;
+  animation-delay: -18s;
+}
+
+.pixel:nth-child(6) {
+  left: 87%;
+  width: 145px;
+  animation-duration: 32s;
+  animation-delay: -8s;
+}
+
+.pixel:nth-child(7) {
+  left: 75%;
+  width: 76px;
+  animation-duration: 24s;
+  animation-delay: -6s;
+}
+
+.pixel:nth-child(8) {
+  left: 28%;
+  width: 112px;
+  animation-duration: 28s;
+  animation-delay: -9s;
+}
+
+.pixel:nth-child(9) {
+  left: 85%;
+  width: 40px;
+  animation-duration: 23s;
+  animation-delay: -21s;
+}
+
+.pixel:nth-child(10) {
+  left: 5.5%;
+  width: 100px;
+  animation-duration: 35s;
+  animation-delay: -7s;
+}
+
+@keyframes pixelFloat {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100vh - 600px));
+  }
+}
+
+
+/* 글자 롤링 애니메이션 */
+
+.scroll_txt .letter {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+}
+
+.scroll_txt .letter_inner {
+  display: block;
+  animation: textRoll 4s infinite;
+  animation-delay: calc(var(--i) * 0.045s);
+}
+
+.scroll_txt .letter_inner span {
+  display: block;
+  height: 1.3em;
+  line-height: 1.3em;
+}
+
+@keyframes textRoll {
+
+  0%,
+  65% {
+    transform: translateY(-50%);
+  }
+
+  82%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* 태블릿 */
+
+@media (max-width: 1024px) {
+
+  .window_btn button {
+    display: none;
+  }
+
+  .intro_start {
+    font-size: 2rem;
+  }
+
+  .loading_txt {
+    font-size: 2rem;
+  }
+
+  .dot {
+    width: 90px;
+  }
+
+}
+
+
+/* 모바일 */
+
+@media (max-width: 768px) {
+
+  #header .gnb li a {
+    font-size: 1.6rem;
+  }
+
+  .intro_title {
+    font-size: 3rem;
+    gap: 12px;
+  }
+
+  .intro_title span {
+    padding: 8px 16px;
+  }
+
+  .loading_txt {
+    font-size: 1.6rem;
+  }
+
+  .dot {
+    width: 70px;
+  }
+
+}
+
+
+/* 움직임 최소화 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dot,
+  .dot::before,
+  .pixel,
+  .intro_start.is-ready,
+  .scroll_txt .letter_inner {
+    animation: none;
+  }
+
+  .dot {
+    mask-position: var(--mask-start);
+  }
+
+}

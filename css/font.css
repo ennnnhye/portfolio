@@ -1,0 +1,18 @@
+@charset "utf-8";
+
+
+@font-face {
+    font-family: 'mona12';
+    src: url('../font/Mona12-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'mona12';
+    src: url('../font/Mona12.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+

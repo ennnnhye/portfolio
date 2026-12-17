@@ -1,0 +1,257 @@
+@charset "utf-8";
+
+/* CONTACT */
+
+#contact {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  padding-top: var(--header-height);
+  background: var(--base-color);
+  overflow: hidden;
+}
+
+
+/* 메인 콘텐츠 */
+
+.contact_content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.contact_content h2 {
+  font-size: 8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  -webkit-text-stroke: 1px var(--main-color);
+  animation: contactBlink 2.5s steps(1) infinite;
+}
+
+@keyframes contactBlink {
+  0%, 100% {
+    color: 1;
+  }
+
+  50% {
+    color: transparent;
+  }
+}
+
+.contact_content p {
+  margin-top: 20px;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+
+/* 연락처 아이콘 */
+
+.contact_links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  margin-top: 60px;
+}
+
+.contact_links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--main-color);
+  color: var(--white-color);
+  font-size: 3.6rem;
+  transition: 0.3s;
+}
+
+.contact_links li:first-child a {
+  background: var(--base-color);
+  color: var(--main-color);
+  font-size: 6rem;
+}
+
+
+/* 아이콘 호버 */
+
+.contact_links a:hover {
+  background: var(--sub-color);
+  color: var(--main-color);
+  transform: translateY(-8px);
+}
+
+.contact_links li:first-child a:hover {
+  background: var(--base-color);
+  color: var(--sub-color);
+}
+
+
+/* 하단 안내 문구 */
+
+.contact_notice {
+  position: absolute;
+  bottom: 17%;
+  left: 0;
+  width: 100%;
+  padding: 0 6%;
+  font-size: 1.8rem;
+  text-align: center;
+  color: var(--gray-color);
+}
+
+
+/* 모서리 도트 위치 */
+
+#contact .dot01,
+#contact .dot02 {
+  top: calc(var(--header-height) + 4%);
+}
+
+#contact .dot03,
+#contact .dot04 {
+  bottom: 4%;
+}
+
+
+/* 태블릿 */
+
+@media (max-width: 1024px) {
+
+  .contact_content h2 {
+    font-size: 6rem;
+  }
+
+  .contact_content p {
+    font-size: 2.4rem;
+  }
+
+  .contact_links {
+    gap: 40px;
+    margin-top: 45px;
+  }
+
+  .contact_notice {
+    font-size: 1.6rem;
+  }
+
+}
+
+
+/* 모바일 */
+
+@media (max-width: 768px) {
+
+  .contact_content {
+    width: 88%;
+  }
+
+  .contact_content h2 {
+    font-size: 4rem;
+  }
+
+  .contact_content p {
+    margin-top: 16px;
+    font-size: 1.8rem;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .contact_links {
+    gap: 30px;
+    margin-top: 35px;
+  }
+
+  .contact_links a {
+    width: 44px;
+    height: 44px;
+    font-size: 2.6rem;
+  }
+
+  .contact_links li:first-child a {
+    font-size: 4.4rem;
+  }
+
+  .contact_notice {
+    bottom: 15%;
+    font-size: 1.3rem;
+    word-break: keep-all;
+  }
+
+}
+
+/* 연락처 복사 버튼 */
+
+.copy_btn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--main-color);
+  color: var(--white-color);
+  font-size: 3.6rem;
+  transition: 0.3s;
+}
+
+.copy_btn:hover {
+  background: var(--sub-color);
+  color: var(--main-color);
+  transform: translateY(-8px);
+}
+
+
+/* 연락처 툴팁 */
+
+.copy_txt {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 5px;
+  background: var(--main-color);
+  color: var(--white-color);
+  font-size: 1.6rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+.copy_btn:hover .copy_txt,
+.copy_btn:focus-visible .copy_txt,
+.copy_btn.copied .copy_txt {
+  opacity: 1;
+  visibility: visible;
+}
+
+.copy_btn.copied .copy_txt {
+  background: var(--sub-color);
+  color: var(--main-color);
+}
+
+
+/* 모바일 */
+
+@media (max-width: 768px) {
+
+  .copy_btn {
+    width: 44px;
+    height: 44px;
+    font-size: 2.6rem;
+  }
+
+  .copy_txt {
+    font-size: 1.2rem;
+  }
+
+}
