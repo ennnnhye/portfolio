@@ -623,7 +623,7 @@
   /* TMI */
 
   .profile_tmi {
-    padding: 24px 20px;
+    padding: 15px 15px;
     gap: 20px;
   }
 
@@ -633,7 +633,7 @@
 
   .tmi_info h3 {
     margin-bottom: 24px;
-    font-size: 2.3rem;
+    font-size: 2rem;
   }
 
   .tmi_list {
@@ -643,6 +643,10 @@
   .tmi_list li {
     gap: 8px;
     font-size: 1.3rem;
+  }
+
+  .tmi_list li p{
+    font-size: 1.1rem;
   }
 
   /* 폴더 */
