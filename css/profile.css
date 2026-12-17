@@ -618,6 +618,7 @@
 
   .profile_keyword {
     margin-top: 20px;
+    display: none;
   }
 
   /* TMI */
