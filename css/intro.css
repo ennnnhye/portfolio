@@ -468,6 +468,10 @@ html.is-loading #header:has(nav[style*="visibility: inherit"])::before {
 
 @media (max-width: 768px) {
 
+  .intro_content .intro_loading p.loading_txt{
+    display: none;
+  }
+
   #header .gnb li a {
     font-size: 1.6rem;
   }
